@@ -9,6 +9,9 @@
 | [Informational pages](https://www.untitledui.com/react/components/informational-pages) | Коллекции, страницы сущностей, специализированные рабочие области |
 | [Tables](https://www.untitledui.com/react/components/tables) | Заголовок коллекции, toolbar, rows, selection, footer |
 | [Drawers](https://www.untitledui.com/react/components/drawers) | Header/body/footer, сохранение контекста |
+| [Untitled UI Tabs](https://www.untitledui.com/react/components/tabs) | Визуальный паттерн Underline; Underline и Line — отдельные названия вариантов этой библиотеки |
+| [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs) и [reka-sera tabs variants](https://github.com/unovue/shadcn-vue/blob/dev/apps/v4/styles/reka-sera/ui/tabs/index.ts) | Сопоставление Underline с штатным `line`, segmented с `default`; имена variant зависят от kit |
+| [Reka Tabs](https://www.reka-ui.com/docs/components/tabs) | Headless-семантика, связь trigger/content, selected state и клавиатура |
 | [Section headers](https://www.untitledui.com/react/components/section-headers) | Title/count/actions, tabs и разделение sections |
 
 Числовые defaults, active-filter summary и критерии приёмки — собственные рекомендации Jacky. Наличие ссылки на пример не означает проверку его backend, mobile, всех интерактивных состояний или доступность исходного кода. Пакет не воспроизводит фирменные assets или реализацию Untitled UI.
