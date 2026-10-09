@@ -51,6 +51,12 @@ Main должен сжиматься: `min-width: 0`; grid использует 
 
 Широкую аналитическую таблицу можно разместить шире обычного max-width. Отступление применяется к её контейнеру осознанно; header и toolbar сохраняют общую линию. Карточка обозначает самостоятельный смысловой блок, а не каждый уровень вложенности. Один раздел — одна внешняя поверхность; вложенную группировку делай отступом и separator выбранного kit.
 
+## L2a. Form alignment
+
+**Layout rule: one horizontal inset owns each form surface.** The title and description, field labels, the outer edges of controls, groups, and validation, and footer contents share the same two vertical alignment lines. Set that inset once in the surface composition. If a Sheet/Drawer Header or Footer has kit padding, use that as the surface inset or neutralize it at composition before adding the body; do not add its default padding to a body-wrapper inset. Keep the UI kit's internal control padding unchanged.
+
+Nested blocks keep a meaningful inner inset after the shared outer line; their content does not redefine the surface edge. On narrow widths, retain the line while `min-width: 0` lets labels, values, and actions wrap. A long form has one `min-height: 0` vertically scrollable body, with the final field, validation, focus target, and footer actions reachable above safe areas and the on-screen keyboard.
+
 ## L3. Page header
 
 Слева: единственный `h1`, под ним описание при необходимости. Справа: действия всей страницы, secondary перед primary. Счётчик привязывай к заголовку соответствующей коллекции; статус сущности — к имени сущности. Breadcrumbs располагаются выше, tabs — ниже.
