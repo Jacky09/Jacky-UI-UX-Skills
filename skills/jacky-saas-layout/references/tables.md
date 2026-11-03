@@ -1,93 +1,118 @@
-# Таблицы, списки и фильтры
+# Tables, lists, and filters
 
-## T1. Порядок зон
+## T1. Zone order
 
 ```text
-Page header: название страницы + описание | действия вне коллекции (если есть)
-Page/section tabs (если существуют разные представления)
-Section header: название коллекции + count (если нужен)
-Action bar, одна строка: search / частые фильтры / apply / reset / все фильтры | refresh / primary action коллекции
-Applied filters / summary (когда есть активный фильтр)
-Selection bar (когда есть выбранные строки)
-Table: column header → rows / состояние
-Footer: summary | pagination или load more
+Page header: page title + description | actions outside the collection (when present)
+Page/section tabs (when different views exist)
+Section header: collection title + count (when useful)
+Action bar, one row: [search / frequent filters / apply (for batch) / reset / all filters] | [refresh / export / primary collection action]
+Applied filters / summary (when a filter is active)
+Selection bar (when rows are selected)
+Table: column header → rows / state
+Footer: summary | pagination or load more
 ```
 
-Действия коллекции и её фильтры образуют общий action bar непосредственно над результатами. Название/описание находятся выше; создание и обновление этой коллекции размещаются в action bar. Каждый control влияет на ближайшую коллекцию; разделяемые несколькими коллекциями фильтры размещаются выше этих коллекций и имеют понятную область действия.
+Collection actions and its filters form one action bar immediately above the results. Put the title and description above it; create and update actions for the collection belong in the action bar. Each control affects the nearest collection. Filters shared by several collections go above those collections with a clear scope.
 
-## T2. Toolbar и активные фильтры
+## T2. Toolbar and active filters
 
-**Канон Jacky: в первом приближении всегда собирай действия коллекции, поиск, фильтры и apply/reset в одну строку.** Слева — поиск и частые условия, рядом — их действия; справа — refresh и основное действие коллекции. Выбери одинаковый порядок для однотипных списков. Сохранённые views/tabs добавляй только при реальном сценарии.
+**Layout default: start with one action bar containing two logical groups in one row.** Put search, filters, and their actions on the left: apply, reset, and All filters. Put collection actions on the right: refresh, export, create, and other operations on the results. All filters belongs to the filter group even when export uses the current conditions. Use the same order for comparable lists. Add saved views or tabs only for a real use case.
 
-Начинай с одной строки по доступной ширине контента, включая узкий экран. До переноса controls на следующую строку последовательно уплотняй композицию:
+**Proximity:** give each group its own layout container; the gap within a group is smaller than the gap between groups. Use the project's gap tokens; without them, start with 8 px inside a group and 16–24 px between groups, leaving free space between the groups. Give fields a sensible width for their purpose and align buttons with controls beneath labels. Do not distribute one equal gap across every item in the shared row or place refresh/export between fields and their apply/reset/trigger. Layout creates the grouping; new cards or borders are not required.
 
-1. Оставь основную кнопку с полной текстовой подписью, например «Создать человека». Refresh по умолчанию делай штатной icon button; явные «Найти»/«Поиск» и «Сбросить» также можно представить иконками. Выбор самой иконки и оформление остаются за kit.
-2. Ограничь ширину фильтров по их смыслу и дай search сжиматься. При отсутствии tokens его начальная ширина — 280–320 px, а не обязательный минимум. Используй короткий label или placeholder, когда это позволяет kit; доступное название поля сохраняй. Высота controls и hit targets остаются штатными.
-3. При нехватке места используй компактные Select/Dropdown/Popover состояния существующих controls. Сохраняй значения и модель применения при смене представления. Если поле поиска тоже не помещается, открывай его через понятный search/filter trigger.
-4. Дополнительные условия перенеси в «Все фильтры» / «Показать все фильтры»: штатное модальное окно или Drawer/Sheet выбранного kit. При необходимости там находятся все поля и их apply/reset; их triggers остаются в общей строке рядом с основным действием. Число активных условий и способ сбросить их остаются доступными. Для модальной панели соблюдай [правила focus и scroll](drawers.md).
+Start with one row at the available content width, including a narrow screen. Before wrapping controls to another row, compact the composition in this order:
 
-Icon-only control имеет конкретное доступное имя (`aria-label` либо штатный эквивалент), например «Обновить список», «Выполнить поиск», «Сбросить фильтры», и Tooltip при hover **и keyboard focus**. На touch операция доступна без hover; Tooltip дополняет доступное имя. Enter в поиске сохраняет явное применение, если такая модель уже принята; refresh обновляет текущую выборку, reset сбрасывает условия, а не заменяет refresh.
+1. Keep the primary button's full text label, for example, Create item. Use the kit's standard icon button for refresh by default; explicit Search and Reset controls may also be icons. The kit chooses the icon and styling.
+2. Bound filter widths by their purpose and let search shrink. Without tokens, its starting width is 280–320 px, not a mandatory minimum. Use a short label or placeholder when the kit supports it, while keeping an accessible field name. Keep the kit's control heights and hit targets.
+3. When space is tight, use compact Select/Dropdown/Popover states of existing controls. Preserve values and the application model when switching presentation. If the search field also does not fit, open it through a clear search/filter trigger.
+4. Move additional conditions into All filters / Show all filters: the selected kit's standard modal or Drawer/Sheet. It may contain every field and its apply/reset controls; its trigger stays in the filter group of the shared row. Keep the active-condition count and a way to reset accessible. For a modal panel, follow the [focus and scroll rules](drawers.md).
 
-Приёмка обычной desktop композиции — одна строка, а не отдельные ряды «Создать/Обновить», полей и «Поиск/Сброс». На узком экране сначала проверь компактное состояние и окно всех фильтров. Перенос допустим лишь когда после этих шагов невозможно сохранить читаемую полную подпись primary и доступные targets; укажи конкретную ширину и причину. Переполнение страницы и обрезка controls не заменяют адаптацию. Applied summary/chips могут занимать отдельную строку: это описание результата, а не второй action bar.
+**Stable opening:** opening or closing All filters preserves the order, widths, and alignment of both action-bar groups; extra fields do not become items in its flex/grid. The default is a modal/Drawer/Sheet over the page. When a project explicitly requires inline disclosure, put it in a separate area below the entire action bar. Expanding it may push the table down, but does not recompose the control row or pull refresh/export into the filter panel. A changed trigger label or added count must not change its width and move neighboring controls: preserve the label or size the container for both states in advance.
 
-Активный фильтр виден возле результатов: removable chips либо компактное текстовое summary. Общий reset доступен из action bar напрямую или через панель всех фильтров; отдельная строка summary не требует дублирующей кнопки сброса. Chip может удалять своё условие. Это правило Jacky, а не утверждение о наличии chips в каждом примере Untitled UI. Показывай смысл условия, а не технический ID. Диапазон дат подписывай по его предметному смыслу. Число на кнопке «Фильтры» считает активные условия, не результаты.
+An icon-only control has a specific accessible name (`aria-label` or the kit equivalent), for example, Refresh list, Run search, or Reset filters, and a Tooltip on hover **and keyboard focus**. On touch, the operation is available without hover; the Tooltip supplements the accessible name. Enter in search preserves explicit application when that model is already used; refresh updates the current result set, and reset clears conditions rather than replacing refresh.
 
-Укажи модель применения: сразу либо «Применить»/«Отмена». Изменение фильтра начинает выборку с первой страницы/cursor и согласованно сбрасывает selection; старый ответ не должен выглядеть как результат нового условия. Если фильтры ещё draft, отдели их от применённых. Не добавляй поиск/фильтр, который невозможно корректно выполнить доступным API.
+Acceptance for a normal desktop composition is one row with visibly distinct filter and collection-action groups. On a narrow screen, first check the compact state and the all-filters panel. Wrapping is allowed only when those steps cannot preserve a readable full primary label and accessible targets; state the exact width and reason, while preserving each control's group. Compare closed and open all-filters states at every tested width: the action bar preserves its geometry, both groups, and accessible actions. Page overflow and clipped controls do not replace adaptation. An applied summary/chips may take a separate row: it describes the result and is not a second action bar.
 
-## T3. Заголовок и строки
+An active filter is visible near the results as removable chips or a compact text summary. The shared Reset filters control in the action bar immediately clears applied conditions; when reset exists only in a batch panel, the path is Reset draft → Apply. A separate summary row needs no duplicate reset button. Removing an applied chip immediately removes its condition from the query; an unfinished draft stays separate from applied values. Show the condition's meaning rather than a technical ID. Label a date range by its domain meaning. The number on the Filters button counts active conditions, not results.
 
-Используй Table/DataTable выбранного kit с семантическими header/cells и доступным именем. Порядок колонок: selection, идентичность объекта, основные признаки, статус/значения, действия. Selection и actions присутствуют лишь при реальных операциях. Технический ID уступает понятному имени; дата или иной идентификатор может быть основной колонкой журнала.
+**Filter application model:** choose it by the UX scenario and backend query cost; the number of controls alone does not prove that a query is lightweight.
 
-- Текст и заголовок текста выровнены по началу строки, сравниваемые числа — по концу, одинаково для header и body. Типографику чисел оставь теме kit.
-- Ширины колонок выбираются по их роли и ожидаемому содержимому по T3a ниже.
-- Начальная плотность: строка около 48–56 px, горизонтальный cell padding около 16 px **только если kit не имеет принятой плотности**. Compact mode нужен для реальной задачи плотных данных; сохраняй штатные hit targets и доступность.
-- Сортировка доступна с клавиатуры, активное направление объявлено семантически. Декоративные sort arrows без рабочей сортировки не добавляй.
-- Открытие строки имеет явную ссылку/кнопку в основной колонке. Row click может дополнить её; он не перехватывает checkbox и отдельные действия.
-- Длинное содержимое: wrap или ограниченный preview с доступом к полному значению через ссылку/detail. Tooltip не является единственным способом прочитать критичное значение на touch.
+| Mode | When to use | Behavior |
+|---|---|---|
+| Debounce, no Apply button | The user refines conditions one at a time, there are few quick filters, and the backend query is lightweight; for example, search by name or select 1–2 statuses | After a short pause after the last change, automatically apply the current conditions; a sequence of quick changes starts one query |
+| Batch, Apply button | There are many conditions, they form a separate modal/Drawer/Sheet/inline form, or the backend query is expensive even for one field | Store changes as a draft; Apply sends every form condition together, with no intermediate queries while editing |
 
-### T3a. Ширины колонок
+For debounce, use the project's accepted interval; without one, start with 300 ms as a recommendation and adjust it to system responsiveness. Restart the timer after a text or status-set change. Do not send intermediate text during IME composition. Enter in search runs the current query immediately and cancels the pending debounce without a duplicate query. Reset and removal of an applied chip apply immediately and cancel the old timer.
 
-Перед вёрсткой классифицируй каждую колонку по ожидаемому содержимому, включая длинные реальные значения и доступные состояния. Распределяй ширину по смыслу и длине данных, а не поровну.
+For batch, opening the form initializes the draft from current applied values. Editing does not change results, the applied summary/count, or the query used by refresh/export. Reset inside the form clears the draft; new conditions take effect after Apply. Cancel and close discard the draft. Enter submits only through the standard Apply form submission while preserving keyboard behavior of its controls. The button has a full label and remains accessible beside the form or in its footer.
 
-| Роль | Правило ширины |
+Choose one mode in advance for one related condition set: opening a panel and changing width do not switch the application model. A compact Select/Popover retains the source control's mode; a separate all-filters form makes that condition set batch. Opening the form preserves values and does not start a query.
+
+Only applying a changed query starts the result set from the first page/cursor and resets selection consistently; editing a draft does neither. Explicit apply/reset or a scope change cancels a pending debounce. Cancel a stale request when the API allows it, and ignore its response when the query changes; do not present old data as the result of new conditions. Loading/error preserves values and the chosen application model. Do not add a search/filter that the available API cannot execute correctly.
+
+## T3. Header and rows
+
+Use the chosen kit's Table/DataTable with semantic headers/cells and an accessible name. Column order is selection, object identity, primary attributes, status/values, actions. Include selection and actions only for real operations. A technical ID yields to a clear name; a date or another identifier may be the main column of a log.
+
+- Align text and text headers to the line start, and comparable numbers to the line end, consistently for header and body. Leave number typography to the kit theme.
+- Size columns by their role and expected content under T3a below.
+- Start with a row around 48–56 px and horizontal cell padding around 16 px **only when the kit has no established density**. Use compact mode for a real dense-data task; preserve the kit's hit targets and accessibility.
+- Sorting works by keyboard and exposes the active direction semantically. Do not add decorative sort arrows without working sorting.
+- Opening a row has an explicit link/button in the main column. Row click may complement it; it does not intercept a checkbox or separate actions.
+- Long content wraps or has a limited preview with access to the full value through a link/detail. A Tooltip is not the only way to read a critical value on touch.
+
+### T3a. Column sizing
+
+Before layout, classify every column by its expected content, including long real values and accessible states. Allocate width by meaning and data length, not equally.
+
+| Role | Width rule |
 |---|---|
-| Selection, номер, короткий статус, счётчик, действия | Компактная ширина по содержимому, если kit это поддерживает; учитывай заголовок, controls, gap, padding и самое широкое доступное состояние |
-| ФИО, название, подразделение, описание, причина, список связанных объектов | Большая гибкая область и достаточная минимальная ширина для чтения; эти поля получают основную часть свободного места |
-| Дата, код, технический ID, revision | Размер по реальному формату; известный формат не означает короткий текст. Длинный ID получает читаемую ограниченную область с переносом либо доступом к полному значению |
+| Selection, number, short status, count, actions | Compact content-based width when the kit supports it; include the header, controls, gap, padding, and widest accessible state |
+| Name, title, department, description, reason, related-item list | A large flexible area and enough minimum width to read; these fields receive most free space |
+| Date, code, technical ID, revision | Size to the real format; a known format does not mean short text. A long ID gets a readable bounded area with wrapping or access to the full value |
 
-Если длинная колонка одна, отдавай ей остаток после компактных. Если их несколько, выделяй им доли или минимальные ширины по важности и ожидаемой длине: соседняя текстовая колонка не должна сжиматься до одного-двух символов. Header и body используют одинаковую геометрию; сравниваемые числа остаются выровнены вправо.
+When there is one long column, give it the remainder after compact columns. When there are several, allocate shares or minimum widths by importance and expected length: a neighboring text column must not shrink to one or two characters. Header and body use the same geometry; comparable numbers remain right-aligned.
 
-Используй штатные width/min-width/flex capabilities DataTable или естественный `table-layout: auto`. Для native table компактная колонка может использовать малый width-hint с `white-space: nowrap` (например, `w-px` в Tailwind): браузер сохраняет необходимую ширину содержимого, это не принудительная колонка в 1 px. Фиксируй пиксельный размер только при подтверждённом формате/контракте; общий `table-layout: fixed` сам по себе не задаёт ширину по содержимому.
+Use the DataTable's native width/min-width/flex capabilities or natural `table-layout: auto`. In a native table, a compact column may use a small width hint with `white-space: nowrap`: the browser keeps the width required by its content rather than forcing that hint as a fixed column width. Fix a pixel size only for a confirmed format/contract; `table-layout: fixed` alone does not size columns to content.
 
-Длинные текстовые поля переносятся; для непрерывных токенов используй штатный `overflow-wrap: anywhere` или эквивалент kit. Ellipsis допустим при достижимом полном тексте, включая touch и keyboard. Сохраняй штатные размеры controls и локальную прокрутку таблицы по T6; измерение текста JavaScript не требуется.
+Long text fields wrap; for uninterrupted tokens, use the kit's `overflow-wrap: anywhere` or equivalent. Ellipsis is allowed when the full text is reachable, including on touch and keyboard. Keep the kit's control sizes and the table's local scrolling under T6; JavaScript text measurement is unnecessary.
 
-## T4. Selection и действия
+## T4. Selection and actions
 
-**Геометрия действий строки:** выдели одну последнюю колонку у правого края таблицы. Заголовок, каждая ячейка и вся группа controls выровнены вправо одинаково во всех строках. Задай ей компактную ширину по содержимому по T3a, если kit позволяет, и сохраняй место для самого широкого доступного набора действий. В native table ячейка остаётся `table-cell`; flex/justify-end применяется к внутренней группе, а не к самой ячейке. Ссылка идентичности и selection сохраняют свои роли по T3; операции над записью собраны в этой колонке.
+**Row-action geometry:** reserve one final column at the table's right edge. Align its header, every cell, and the full control group to the right in every row. Give it compact content-based width under T3a when the kit supports it, and reserve space for the widest available action set. In a native table, the cell remains `table-cell`; apply flex/justify-end to its inner group, not the cell itself. The identity link and selection retain their T3 roles; record operations are collected in this column.
 
-Выбранные строки имеют видимый count и действия над selection рядом с таблицей. Явно различай «выбрано на этой странице» и «все результаты»; второе допустимо только при поддержке backend. Checkbox header отражает partial state. После смены query/page selection следует принятой модели проекта.
+Selected rows have a visible count and selection actions near the table. Clearly distinguish selected on this page from all results; the latter is allowed only with backend support. The header checkbox reflects its partial state. After a query/page change, selection follows the project's accepted model.
 
-Row actions находятся в последней колонке, не смешаны с глобальным export/create. Массовое/опасное действие именует объект и объём; подтверждение и отмена используют существующий kit и бизнес-правила. Selection bar можно показывать вместо обычного toolbar, если query и способ сбросить выбор остаются понятны.
+**Layout rule for row actions:** use the final compact column, the kit-native smallest accessible size, and a ghost-equivalent style without a persistent border/fill. In this context, the row-action rule takes precedence over L6's general outlined default.
 
-## T5. Pagination и состояния
+- **One or two actions:** compact icon-only controls directly in the row. Large full-text buttons are not the default. When an icon cannot express the operation unambiguously, a short ghost/link text button at the same small kit-native size is allowed.
+- **Three or more:** place every row action in one standard kit dropdown menu, with a compact ghost-equivalent icon-button trigger using vertical dots from the icon set. Do not leave two buttons plus overflow by default. This threshold is the skill's layout convention, not a universal UI-kit standard.
+- **No operations:** do not add a placeholder trigger. Count real record operations considering permissions and state; selection checkbox, identity link, and global export/create do not count. Comparable rows retain the action area's space and size.
 
-Footer следует сразу за результатами, внутри той же области ширины. Слева — доступная summary, справа — navigation; на mobile они переносятся. Cursor API использует load more/next, если нет полного total. Не рисуй номера страниц и «из N» без данных. При load more не теряй уже загруженные строки и положение чтения.
+Choose the smallest **accessible** size from the component kit for the device and input method; do not shrink a button through local padding/height/icon overrides or reduce a hit target for density. Icon-only controls have a specific accessible name and a Tooltip on hover and keyboard focus; the menu trigger names the record, for example, Actions for Record A. Operations are available on touch without hover. The menu has readable operation labels, opens by keyboard, closes with Escape, and returns focus to its trigger. Check that the menu is not clipped by the table or viewport; use the kit's native positioning. Clicking a control/menu does not start row navigation.
 
-Состояния занимают область данных. При активном query пустой результат означает «нет совпадений»; без фильтров сообщай об отсутствии доступных записей. «Пустая база» допустима лишь при достоверном знании обо всей коллекции, а не из-за scope, прав или частичной загрузки.
+Do not mix row actions with collection or selection actions. A dangerous operation retains the kit's destructive treatment and accepted confirmation/cancellation; ghost-equivalent describes control weight and does not remove dangerous-operation semantics. A bulk/dangerous action names its object and scope. A selection bar may replace the usual toolbar when the query and a way to clear selection remain clear.
 
-| Состояние | Содержимое |
+## T5. Pagination and states
+
+The footer follows results immediately, inside the same width area. Put an accessible summary on the left and navigation on the right; they wrap on mobile. A cursor API uses load more/next when there is no full total. Do not draw page numbers or “of N” without data. Load more preserves already loaded rows and the reading position.
+
+States occupy the data area. With an active query, an empty result means no matches; without filters, say there are no available records. An empty database is valid only with reliable knowledge of the whole collection, not due to scope, permissions, or partial loading.
+
+| State | Content |
 |---|---|
-| Первая загрузка | Skeleton kit сохраняет контур таблицы |
-| Обновление | Индикатор и согласованное отображение предыдущего результата |
-| Пустая коллекция | Что здесь появится + доступное create/import, если разрешено |
-| Нет совпадений | Причина связана с фильтром + сброс/изменение условий |
-| Ошибка | Понятное сообщение + retry; фильтры и введённые значения сохранены |
-| Нет прав | Объяснение доступности без фиктивного create/action |
+| Initial load | The kit's skeleton preserves the table outline |
+| Refreshing | An indicator and consistent presentation of the previous result |
+| Empty collection | What will appear here + available create/import when allowed |
+| No matches | A reason tied to the filter + reset/change conditions |
+| Error | Clear message + retry; filters and entered values are preserved |
+| No access | An availability explanation without placeholder create/action |
 
-Если старые строки остаются при обновлении/ошибке, обозначь их актуальность. Не выдавай их за новую успешную выборку.
+When old rows remain during refresh/error, identify their freshness. Do not present them as a new successful result.
 
-## T6. Узкий экран
+## T6. Narrow screens
 
-Начни с локального `overflow-x: auto` вокруг Table и `min-width: 0` у родителей. Header, toolbar, state и pagination остаются в ширине страницы. Наиболее нужная идентичность объекта идёт первой; второстепенные поля доступны через detail. Card/list representation допустима, если не теряются сравнение и необходимые действия. Не меняй table layout только ради отсутствия scroll у действительно двумерных данных.
+Start with local `overflow-x: auto` around the Table and `min-width: 0` on parents. Header, toolbar, state, and pagination remain within page width. Put the most needed object identity first; secondary fields are available through detail. A card/list representation is allowed when comparison and required actions remain. Do not change table layout solely to avoid scrolling for genuinely two-dimensional data.
 
-Sticky columns нужны по реальной задаче; используй capability существующего DataTable. Проверь читаемость крайней колонки, попадание меню в viewport, Tab и взаимодействие со scroll. Глобальная горизонтальная прокрутка shell считается дефектом.
+Use sticky columns for a real need through the existing DataTable capability. Check readability of the final column, whether menus fit the viewport, Tab, and interaction with scrolling. Global shell horizontal scrolling is a defect.

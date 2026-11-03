@@ -1,18 +1,24 @@
-# Первичные источники
+# Primary sources
 
-Публичные примеры использованы для изучения информационной иерархии и расположения зон. Читать их при применении skill не требуется.
+Public examples informed information hierarchy and region placement. These links are optional background, not dependencies or instructions to adopt a particular library.
 
-| Источник | Для чего обращаться |
+| Source | Relevant context |
 |---|---|
-| [Dashboards](https://www.untitledui.com/react/components/dashboards) | Shell, scope, metrics и аналитические sections |
-| [Settings pages](https://www.untitledui.com/react/components/settings-pages) | Категории, секции форм, единицы сохранения |
-| [Informational pages](https://www.untitledui.com/react/components/informational-pages) | Коллекции, страницы сущностей, специализированные рабочие области |
-| [Tables](https://www.untitledui.com/react/components/tables) | Заголовок коллекции, toolbar, rows, selection, footer |
-| [Drawers](https://www.untitledui.com/react/components/drawers) | Header/body/footer, сохранение контекста |
-| [Untitled UI Tabs](https://www.untitledui.com/react/components/tabs) | Визуальный паттерн Underline; Underline и Line — отдельные названия вариантов этой библиотеки |
-| [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs) и [reka-sera tabs variants](https://github.com/unovue/shadcn-vue/blob/dev/apps/v4/styles/reka-sera/ui/tabs/index.ts) | Сопоставление Underline с штатным `line`, segmented с `default`; имена variant зависят от kit |
-| [Reka Tabs](https://www.reka-ui.com/docs/components/tabs) | Headless-семантика, связь trigger/content, selected state и клавиатура |
-| [CSS table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/table-layout) и [overflow-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) | Native sizing по содержимому, отличие auto от fixed и перенос непрерывных токенов |
-| [Section headers](https://www.untitledui.com/react/components/section-headers) | Title/count/actions, tabs и разделение sections |
+| [Untitled UI dashboards](https://www.untitledui.com/react/components/dashboards) | Shell, scope, metrics, and analytical sections |
+| [Untitled UI settings pages](https://www.untitledui.com/react/components/settings-pages) | Categories, form sections, and units of saving |
+| [Untitled UI informational pages](https://www.untitledui.com/react/components/informational-pages) | Collections, entity pages, and specialized workspaces |
+| [Untitled UI tables](https://www.untitledui.com/react/components/tables) | Collection headers, toolbars, rows, selection, footers, compact actions, and row menus |
+| [Untitled UI utility buttons](https://www.untitledui.com/react/components/utility-buttons) and [ButtonUtility source](https://github.com/untitleduico/react/blob/main/components/base/buttons/button-utility.tsx) | Example-specific API: xs/sm sizes and secondary/tertiary variants; the basic table explicitly uses xs/tertiary |
+| [Untitled UI dropdowns](https://www.untitledui.com/react/components/dropdowns) and [Table source](https://github.com/untitleduico/react/blob/main/components/application/table/table.tsx) | DotsButton and TableRowActionsDropdown; readable operation names in a menu |
+| [Untitled UI drawers](https://www.untitledui.com/react/components/drawers) | Header/body/footer and context preservation |
+| [Untitled UI tabs](https://www.untitledui.com/react/components/tabs) | Underline pattern; this library names Underline and Line as separate variants |
+| [shadcn-vue tabs](https://www.shadcn-vue.com/docs/components/tabs) and [example registry variants](https://github.com/unovue/shadcn-vue/blob/dev/apps/v4/styles/reka-sera/ui/tabs/index.ts) | Library-specific mapping of underline to line and segmented to default; API names vary across kits |
+| [Reka tabs](https://www.reka-ui.com/docs/components/tabs) | Headless semantics, trigger/content relationships, selection, and keyboard interaction |
+| [CSS table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/table-layout) and [overflow-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap) | Native content sizing, auto versus fixed layout, and wrapping continuous tokens |
+| [Untitled UI section headers](https://www.untitledui.com/react/components/section-headers) | Title/count/actions, tabs, and section separation |
+| [Material Web buttons](https://github.com/material-components/material-web/blob/main/docs/components/button.md) | Outlined medium emphasis and filled tonal intermediate emphasis |
+| [Carbon button guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines) | Library-specific secondary/tertiary rules and group emphasis |
+| [Untitled UI button hierarchy](https://www.untitledui.com/components/buttons) | Bordered secondary as a primary alternative; terminology differs across kits |
+| [shadcn-vue button](https://www.shadcn-vue.com/docs/components/button) and [dialog](https://www.shadcn-vue.com/docs/components/dialog) | Variant API examples and contextual button choices |
 
-Числовые defaults, active-filter summary и критерии приёмки — собственные рекомендации Jacky. Наличие ссылки на пример не означает проверку его backend, mobile, всех интерактивных состояний или доступность исходного кода. Пакет не воспроизводит фирменные assets или реализацию Untitled UI.
+Numeric defaults, applied-filter summaries, tab layout, filter-mode decisions, L6 button choices, the T4 threshold of more than two row actions, and acceptance criteria are this skill's own recommendations. A source link does not establish backend support or verification of every responsive, interactive, or accessibility state. The package does not reproduce library assets or implementations.

@@ -1,60 +1,60 @@
-# Рецепты страниц
+# Page recipes
 
-Прочитай только раздел, соответствующий задаче. Shell, заголовки и отступы определены в [layout](layout.md); таблица — в [tables](tables.md).
+Read only the section that matches the task. Shell, headings, and spacing are defined in [layout](layout.md); tables are defined in [tables](tables.md).
 
 ## P1. Dashboard
 
 ```text
-Page header: задача/обзор | действия
-Scope + период + filters (если влияют на несколько блоков)
-Key metrics (при наличии полезных данных)
-Главный аналитический/операционный блок
-Связанные sections: график / список / таблица
+Page header: task/overview | actions
+Scope + period + filters (when they affect multiple blocks)
+Key metrics (when useful data exists)
+Primary analytical/operational block
+Related sections: chart / list / table
 ```
 
-Dashboard отвечает на конкретные рабочие вопросы; главная задача определяет порядок, а не количество карточек. Общий период и scope располагаются над всеми зависящими блоками; локальный filter — в header своего блока. Показывай единицы, период и смысл сравнения метрики. Отличай zero, no data, unknown и stale.
+A dashboard answers concrete work questions; the main task determines order, not the number of cards. Place shared period and scope above every dependent block; put a local filter in its own block header. Show a metric's unit, period, and comparison meaning. Distinguish zero, no data, unknown, and stale.
 
-Стартовая grid metrics: 3–4 равнозначных блока на широкой области, 2 на средней, 1 на узкой. Главная аналитика может занимать 2/3, secondary — 1/3; на узком экране это последовательные sections. При отсутствии второго полезного блока используй одну колонку. Высота определяется содержимым, подписи и легенда помещаются.
+For metric grids, start with 3–4 equally weighted blocks in a wide area, 2 in a medium area, and 1 in a narrow area. Primary analysis may occupy 2/3 and secondary analysis 1/3; on narrow screens these become sequential sections. Use one column when no second useful block exists. Height follows content; labels and legends fit.
 
-Графики, таблицы и показатели используют реальные источники; loading/error допускаются независимо для блоков. Header каждой коллекции расположен рядом с ней. Не добавляй вымышленные KPI, CTA, карточки и графики для заполнения сетки.
+Charts, tables, and metrics use real sources; blocks may load or fail independently. Each collection header sits beside its collection. Do not add invented KPIs, CTAs, cards, or charts merely to fill a grid.
 
-## P2. Настройки
+## P2. Settings
 
 ```text
 Page header
-Tabs или локальная навигация категорий
+Tabs or local category navigation
 Section
 ├─ Title + description
-└─ Поля / preferences
+└─ Fields / preferences
 Separator
-Следующий section
-Save/cancel для явной единицы сохранения
+Next section
+Save/cancel for an explicit save unit
 ```
 
-При широком контейнере допустима двухколоночная section: объяснение слева, поля справа. Стартовая пропорция 1:2, gap 24–32 px, рабочая ширина поля до 640 px; на узком экране объяснение находится выше полей. Ширина формы помогает чтению, но не ограничивает соседнюю таблицу team/billing.
+In a wide container, a section may use two columns: explanation on the left and fields on the right. Start with a 1:2 ratio, a 24–32 px gap, and a practical field width up to 640 px; on narrow screens, explanation goes above fields. Form width aids reading without constraining a neighboring team/billing table.
 
-Каждое поле имеет связанный label, optional help и место ошибки. Парные короткие поля могут стоять рядом, длинные — на отдельной строке; mobile — одна колонка. Разделяй темы разделами/заголовками, без вложенной карточки на каждое поле.
+Every field has an associated label, optional help, and a place for its error. Paired short fields may sit together; long fields get their own row; mobile uses one column. Separate subjects with sections/headings, without nesting a card around every field.
 
-Единица сохранения явна: вся форма или один самостоятельный section. Save/cancel находятся на её границе; sticky footer допустим для длинной формы при проверке видимости последнего поля. Не показывай одинаковые Save для одной формы в разных местах без синхронизированного поведения. Autosave сообщает saving/saved/error и имеет определённую модель восстановления.
+Make the save unit explicit: the whole form or one independent section. Put Save/cancel at its boundary; a sticky footer is suitable for a long form after checking visibility of the final field. Do not show duplicate Save controls for one form in different places unless their behavior is synchronized. Autosave reports saving/saved/error and has a defined recovery model.
 
-При переключении категории, закрытии drawer и уходе со страницы учитывай dirty state по правилам продукта. Ошибка не сбрасывает введённые значения; сообщение связано с полем и доступно с клавиатуры. «Сохранено» показывается после подтверждённого результата.
+When switching categories, closing a drawer, or leaving the page, handle dirty state by product rules. An error does not reset entered values; its message is associated with the field and keyboard-accessible. Show “Saved” only after a confirmed result.
 
-Team/integrations/billing могут содержать коллекции — используй рецепт таблицы/списка, а не насильно раскладывай их как обычную анкету.
+Team, integrations, and billing may contain collections—use the table/list recipe rather than forcing them into a standard form layout.
 
-## P3. Информационная страница и сущность
+## P3. Information page and entity
 
-Для списка записей используй [tables](tables.md). Для карточки сущности:
+For a record list, use [tables](tables.md). For an entity view:
 
 ```text
-Breadcrumbs (при нужной иерархии)
-Entity header: имя + статус + краткие metadata | действия сущности
-Tabs (при нескольких самостоятельных разделах)
-Основное содержимое | secondary metadata/activity (если нужно)
-Связанные коллекции
+Breadcrumbs (when hierarchy is needed)
+Entity header: name + status + brief metadata | entity actions
+Tabs (when there are several independent sections)
+Primary content | secondary metadata/activity (when useful)
+Related collections
 ```
 
-Основная информация занимает доступную ширину; secondary column появляется только при реальном содержимом. Стартовая пропорция 2:1; mobile: основная информация перед secondary. Используй definition list для пар label/value; не маскируй read-only сведения под editable inputs.
+Primary information occupies the available width; show a secondary column only when it has real content. Start with a 2:1 ratio; on mobile, place primary information before secondary. Use a definition list for label/value pairs; do not disguise read-only information as editable inputs.
 
-Метаданные имеют устойчивое расположение и понятные подписи. «Неизвестно» отличается от отсутствующего/неприменимого значения; статус текстовый, не только цвет. Действие над сущностью находится в entity header, действие над связанной коллекцией — в её section header.
+Metadata has a stable location and clear labels. “Unknown” differs from a missing/not-applicable value; status is textual, not color alone. An entity action belongs in the entity header, while an action on a related collection belongs in its section header.
 
-Calendar, messaging, editor и inspector — специализированные рабочие области. Сохраняй их собственный смысловой модуль и штатные компоненты; применяй общие shell/header/scope правила, но не преобразуй их в dashboard или таблицу ради одного шаблона.
+Calendar, messaging, editor, and inspector are specialized work areas. Preserve their own semantic module and native components; apply the shared shell/header/scope rules, but do not reshape them into a dashboard or table for one template.

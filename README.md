@@ -1,48 +1,35 @@
 # Jacky UI/UX Skills
 
-Переносимые инструкции для AI-агентов. Первый skill — `jacky-saas-layout`: компоновка SaaS личных кабинетов поверх UI-kit проекта, например shadcn/ui, shadcn-vue или PrimeVue. Runtime-зависимостей нет.
+Portable layout instructions for AI agents. `jacky-saas-layout` organizes SaaS and application interfaces using an existing UI kit. It has no runtime dependencies and requires no particular framework, backend, repository, or issue tracker.
 
-Правила задают порядок блоков, расположение заголовков, действий, фильтров и таблиц, размеры контейнеров и адаптивность. Внешний вид компонентов остаётся за выбранной библиотекой.
+The rules cover navigation, headers, tabs, action hierarchy, filters, tables, container sizing, and responsive behavior. Component appearance remains the responsibility of the selected library and theme.
 
-## Установка в Codex
+## Install
 
-Клонируйте репозиторий в отдельную папку. Пока он приватный, Git должен иметь доступ к Jacky09/Jacky-UI-UX-Skills:
+Clone this repository into a separate directory. If access is restricted, use Git credentials with read access:
 
-```powershell
+```shell
 git clone https://github.com/Jacky09/Jacky-UI-UX-Skills.git
 ```
 
-Из корня клона установите skill для одного проекта, подставив его путь:
+Copy the complete `skills/jacky-saas-layout` directory into the agent's supported skills directory. For a Codex project installation, the destination is `.agents/skills/jacky-saas-layout` under that project's root. For a user installation, use the supported user-level skills directory. Inspect an existing installation before replacing it.
 
-```powershell
-$skillTarget = 'C:\your-project\.agents\skills\jacky-saas-layout'
-if (Test-Path -LiteralPath $skillTarget) { throw 'Skill уже установлен; сначала проверьте существующую копию.' }
-New-Item -ItemType Directory -Path (Split-Path $skillTarget) -Force | Out-Null
-Copy-Item -LiteralPath '.\skills\jacky-saas-layout' -Destination $skillTarget -Recurse
-```
+Keep `SKILL.md`, `references/`, and `agents/` together. See the [official skill discovery documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) for supported locations. If the skill does not appear in the agent interface, reload that interface.
 
-Для всех проектов замените первую строку на:
-
-```powershell
-$skillTarget = Join-Path $env:USERPROFILE '.agents\skills\jacky-saas-layout'
-```
-
-Codex загружает skills из `.agents/skills`; если новый skill не появился, перезапустите приложение. См. [официальные правила обнаружения skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
-
-## Применение
+## Use
 
 ```text
-$jacky-saas-layout Проверь компоновку журнала событий. Предложи адресные исправления заголовка, фильтров и таблицы, сохрани компоненты и тему проекта.
+$jacky-saas-layout Review this records page. Give specific corrections for the header, tabs, filters, and table while preserving the existing components and theme.
 ```
 
-Для реализации замените «Проверь» на «Собери» или «Исправь». Skill учитывает инструкции проекта и не требует определённого framework, сервера или трекера. В проекте с ограничением разрешённых skills включите его явно.
+Use "Build" or "Fix" instead of "Review" for implementation. The skill follows applicable application instructions and uses the product's terminology and locale for visible labels. A project that restricts allowed skills must explicitly permit it.
 
-Основной файл: [SKILL.md](skills/jacky-saas-layout/SKILL.md). При переносе копируйте **весь каталог** `skills/jacky-saas-layout`, включая references и agents. При обновлении выполните `git pull --ff-only`, проверьте локальные изменения установленной копии и перенесите обновлённый каталог; установка не создаёт автоматическую подписку на обновления.
+Start at [SKILL.md](skills/jacky-saas-layout/SKILL.md). For updates, inspect local changes, fetch the desired repository revision, and copy the complete updated skill directory. Installation does not subscribe existing copies to automatic updates.
 
-## Проверка пакета
+## Validate the package
 
-```powershell
+```shell
 node scripts/check.mjs
 ```
 
-Проверяются metadata, локальные ссылки, отсутствие привязки к проекту и копирование полного каталога в изолированную `.agents/skills`. Обнаружение в интерфейсе Codex и визуальная приёмка продукта проверяются отдельно.
+The check validates metadata, English text, relative links and heading anchors, portability, and a complete isolated installation. Skill discovery in the agent interface and visual acceptance of a product screen are separate checks.

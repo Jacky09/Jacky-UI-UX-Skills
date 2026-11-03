@@ -1,4 +1,4 @@
 interface:
-  display_name: "Jacky SaaS layout"
-  short_description: "Компоновка SaaS кабинетов поверх любого UI-kit"
-  default_prompt: "Примени $jacky-saas-layout к текущему SaaS экрану: выстрой заголовки, действия, фильтры, контент и адаптивность, сохраняя UI-kit проекта."
+  display_name: "SaaS and Application Layout"
+  short_description: "Responsive application layouts with any existing UI kit"
+  default_prompt: "Apply $jacky-saas-layout to this application screen: organize navigation, headers, tabs, actions, filters, content, and responsive behavior while preserving the existing UI kit and theme."

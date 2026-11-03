@@ -1,31 +1,31 @@
 # Drawer / Sheet
 
-## D1. Выбор и компоновка
+## D1. Choice and layout
 
-Drawer — краткая работа с объектом или фильтрами при сохранении контекста списка. Большой редактор с собственными разделами и навигацией получает страницу, если drawer уже мешает задаче. Используй штатный Drawer/Sheet kit.
+Use a Drawer for brief work with an item or filters while retaining list context. Give a large editor with its own sections and navigation a page when a drawer would impede the task. Use the kit's standard Drawer/Sheet.
 
 ```text
 Header: title + description | close
-Body: поля / details / filters / activity
-Footer: secondary/cancel | primary/apply (если есть операция)
+Body: fields / details / filters / activity
+Footer: cancel | primary action / apply (when there is an operation; layout options are in L6)
 ```
 
-Desktop default: справа, 480 px для обычной формы/detail, до 640 px для сложной; для фильтров можно начать с 400 px. Width ограничена viewport. На узком экране панель занимает доступную ширину; с небольшим остатком страницы допустима только если поля и действия остаются рабочими. Это layout рекомендация, а не override visual theme.
+Desktop default: right side, 480 px for a regular form/detail and up to 640 px for a complex one; filters may start at 400 px. Width is bounded by the viewport. On a narrow screen, the panel uses the available width; leaving a small part of the page visible is allowed only when fields and actions remain usable. This is layout guidance, not a visual-theme override.
 
-## D2. Scroll и действия
+## D2. Scroll and actions
 
-Длинная панель делится на header/body/footer. У body `min-height: 0` и вертикальная прокрутка; header/footer остаются видимыми при необходимости. Простая короткая read-only панель может иметь одну прокрутку и не нуждается в footer. Не создавай одновременно несколько вложенных scroll-областей вокруг одной формы.
+Split a long panel into header/body/footer. The body has `min-height: 0` and vertical scrolling; keep header/footer visible when useful. A short, simple read-only panel may use one scroll area and needs no footer. Do not create several nested scroll areas around one form.
 
-Footer учитывает safe area, экранную клавиатуру и последнюю ошибку/поле. Primary соответствует задаче: «Сохранить», «Применить», «Создать». Cancel возвращает к исходному контексту. Для read-only details достаточно close; лишнее «Готово» не добавляй. Повторяющееся submit во время выполнения блокируется согласованно с приложением; ошибка остаётся в панели.
+The footer accounts for safe area, the on-screen keyboard, and the last error/field. The primary action matches the task: Save, Apply, Create. Cancel returns to the original context. Read-only details need only close; do not add an extra Done. Repeated submit while work is in progress is blocked consistently with the application; an error remains in the panel.
 
-## D3. Focus, закрытие и контекст
+## D3. Focus, closing, and context
 
-Modal и modeless — разные поведения. По умолчанию используй modal overlay kit: доступное имя, initial focus, focus trap, инертный фон, Escape и возврат фокуса к инициатору. Modeless допустим по заданному сценарию с доступным переходом между панелью и содержимым; не навязывай ему focus trap.
+Modal and modeless have different behavior. By default, use the kit's modal overlay: accessible name, initial focus, focus trap, inert background, Escape, and focus return to the initiator. Modeless is allowed for a specified scenario with accessible movement between the panel and content; do not impose a focus trap on it.
 
-Close, Escape и backdrop следуют единой модели dirty state: при несохранённых данных предложи сохранить/отбросить/продолжить по возможностям продукта. Не закрывай панель после неуспешного сохранения. После операции возвращай пользователя к прежнему scope, query, строке и scroll либо объясни удаление/исчезновение объекта.
+Close, Escape, and backdrop follow one dirty-state model: in a data editor with unsaved changes, offer save/discard/continue as product capabilities allow; filter forms follow D4. Do not close after an unsuccessful save. After an operation, return the user to the prior scope, query, row, and scroll position, or explain removal/disappearance of the item.
 
-По возможности используй один слой. Вложенное подтверждение опасного действия допустимо штатным dialog kit с правильным focus. Несколько вложенных drawers требуют отдельного сценария и не являются default.
+Use one layer where possible. Nested confirmation for a dangerous operation is allowed through the kit's standard dialog with correct focus. Nested drawers need a separate scenario and are not the default.
 
-## D4. Фильтры
+## D4. Filters
 
-Вариант с «Применить» хранит draft отдельно от применённого query: «Отмена» его отбрасывает, «Сбросить» имеет явно определённый scope, кнопка apply подтверждает изменение. Вариант с немедленным применением показывает обновление без ложного ожидания Save. После закрытия активные условия видны возле результатов, см. [tables](tables.md#t2-toolbar-и-активные-фильтры).
+A separate Drawer/Sheet filter form uses the batch model in [T2](tables.md#t2-toolbar-and-active-filters): the draft is separate from the applied query, and changes do not start requests. The footer contains Cancel and Apply; reset clears only the draft. Apply sends the form's conditions together; on error, keep the draft and allow retry. Cancel, close, Escape, and backdrop (when it closes the panel) discard the draft without changing the result set. After close, applied conditions are visible near the results. Quick debounce controls remain a separate action-bar scenario; do not automatically apply their model inside the all-filters form.
