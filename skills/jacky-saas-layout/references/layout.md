@@ -18,9 +18,11 @@ Primary navigation switches work areas; tabs switch peer views within an area. D
 
 On desktop, use the project's existing sidebar or top navigation. On narrow screens, adapt navigation instead of scaling down the whole page. The selected area and menu entry point remain clear. Long navigation scrolls its content; account and footer remain reachable.
 
+When the shell offers a one-click light/dark switch, its icon, accessible name, and tooltip describe the theme the click will activate. Keep this action available in the compact navigation and respect reduced motion when swapping icons.
+
 ## L1a. Two tab levels
 
-**Layout rule: use Underline for the primary level and the UI kit's segmented treatment for the secondary level.** The level follows the task and the scope being switched, not component order in the DOM.
+Use the kit's established tab treatments for the two scopes. When it offers several treatments without a page convention, use an underline for the primary level and a segmented treatment for the secondary level. The scope being switched determines the level.
 
 | Level | Use when | Placement and treatment |
 |---|---|---|
@@ -29,7 +31,7 @@ On desktop, use the project's existing sidebar or top navigation. On narrow scre
 
 **Tabs that divide a page into subsections occupy their own band across the full content width.** That band contains tabs only: no trailing actions, including buttons or overflow menus. Place page actions in the page header and section actions in the relevant section header or action bar. The band matches the content container width; the UI kit determines individual trigger dimensions.
 
-**The primary level always has a shared horizontal divider below the tabs across the full band width.** The active-tab indicator supplements this divider; it does not replace it. Use the UI kit's native Tabs border or Separator with theme tokens; do not alter the component's internal styling. For locally scrollable tabs, the divider still spans the content area.
+For the primary underline treatment, let the active indicator meet a divider that spans the band. Keep the divider across the content area when the triggers scroll. Use the kit's native tab border or separator.
 
 Create a secondary level only for a real local group of views. Use one treatment consistently within a level; a filter or form-value switch remains a ToggleGroup/Select according to its meaning. Use link navigation for routes and Tabs for interchangeable panels, with an accessible group name and trigger/content association.
 
@@ -53,17 +55,25 @@ The following are starting defaults when the project has no equivalent layout to
 
 Main must shrink: use `min-width: 0`; grids use `minmax(0, 1fr)`, and flex content uses `flex: 1` with shrink enabled. Long strings must not expand the shell. Use natural height and local scrolling; `100vh` with clipped content is unsuitable for a long form.
 
-A wide analytical table may exceed the regular maximum width. Apply that exception deliberately to its container; the header and toolbar retain their shared alignment. A card marks an independent semantic block, not every nesting level. Use one outer surface per section; express nested grouping through spacing and the selected kit's separator.
+A wide analytical table may exceed the regular maximum width. Apply that exception deliberately to its container; the header and toolbar retain their shared alignment. A card marks an independent semantic block. Use one outer surface per section and express nested grouping through spacing and the selected kit's separator. See [P2](pages.md#p2-settings) for when an independent setting may use an outline.
 
 ## L2a. Form alignment
 
 **Layout rule: one horizontal inset owns each form surface.** The title and description, field labels, the outer edges of controls, groups, and validation, and footer contents share the same two vertical alignment lines. Set that inset once in the surface composition. If a Sheet/Drawer Header or Footer has kit padding, use that as the surface inset or neutralize it at composition before adding the body; do not add its default padding to a body-wrapper inset. Keep the UI kit's internal control padding unchanged.
 
-Nested blocks keep a meaningful inner inset after the shared outer line; their content does not redefine the surface edge. On narrow widths, retain the line while `min-width: 0` lets labels, values, and actions wrap. A long form has one `min-height: 0` vertically scrollable body, with the final field, validation, focus target, and footer actions reachable above safe areas and the on-screen keyboard.
+Align row dividers and setting outlines to the shared form edges. Nested blocks keep a meaningful inner inset after the shared outer line; their content does not redefine the surface edge. On narrow widths, retain the line while `min-width: 0` lets labels, values, and actions wrap. A long form has one `min-height: 0` vertically scrollable body, with the final field, validation, focus target, and footer actions reachable above safe areas and the on-screen keyboard.
+
+## L2b. Record pickers
+
+Name the field in the user's vocabulary. Use the same recognizable record label in individual and bulk flows. If a name is missing or shared, add a safe distinguishing attribute that also appears in the details. For example, two records named “North” can show different reference numbers. If their short numbers collide, use a unique displayable reference. A secret or its mask is unsuitable as a distinguishing label.
+
+When an action assigns something to a record, a sole eligible option may be preselected. With several eligible records, require an explicit choice. With none, disable the dependent action. Clear the old choice when its owner or scope changes. Allow long labels to wrap in both the menu and the closed field so the distinguishing part remains readable.
 
 ## L3. Page header
 
-On the left: one `h1`, with a description below when useful. On the right: whole-page actions, with secondary actions before the primary one. Attach a count to its collection heading; attach entity status to the entity name. Breadcrumbs go above and tabs below.
+Choose the HTML heading level by the document hierarchy. If the project has no type scale, use the [fallback heading sizes](typography.md#heading-scale).
+
+Put one `h1` on the left with an optional description. Place whole-page actions on the right, with supporting actions before the primary one. A count belongs beside its collection heading unless [tabs partition the collection](tables.md#t2-toolbar-and-active-filters). Put entity status beside the name, breadcrumbs above the heading, and tabs below.
 
 The header aligns the top of its text and action group. The text area shrinks and wraps a long title; actions wrap to their own row when they no longer fit. On mobile: title → description → actions. The primary action keeps a readable label; secondary actions may move to the kit's standard menu. Do not make the main action an unnamed icon merely to save width.
 
@@ -71,9 +81,9 @@ When a page is entirely one table, its title/description belong in the page head
 
 ## L4. Section header
 
-On the left: `h2`/`h3` according to hierarchy, a description below, and optionally a trustworthy count. On the right: actions for that section only. For a collection with search/filters, actions follow the [action-bar rule](tables.md#t2-toolbar-and-active-filters); filters alone do not require putting actions and controls on separate rows. Put the overflow menu last.
+Use `h2` or `h3` according to hierarchy. A description can sit below it. Show a trustworthy count here only when partitioning tabs do not already carry the counts. Align actions for this section to the right. For a searchable collection, use the [collection action bar](tables.md#t2-toolbar-and-active-filters). Put the overflow menu last.
 
-Section tabs go directly below their header; the toolbar follows the tabs. The divider between header and content follows the accepted kit composition; the primary tab level always requires the horizontal rule from L1a. Keep header, toolbar, and footer internal padding consistent within one surface.
+Place section tabs directly below their header and the toolbar below the tabs. Follow the kit's section dividers and the treatment chosen in L1a. Keep header, toolbar, and footer insets consistent within one surface.
 
 ## L5. Responsiveness
 

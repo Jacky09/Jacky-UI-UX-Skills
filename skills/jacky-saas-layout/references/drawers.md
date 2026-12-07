@@ -14,7 +14,7 @@ Desktop default: right side, 480 px for a regular form/detail and up to 640 px f
 
 ## D2. Scroll and actions
 
-Split a long panel into header/body/footer. The body has `min-height: 0` and vertical scrolling; keep header/footer visible when useful. A short, simple read-only panel may use one scroll area and needs no footer. Do not create several nested scroll areas around one form.
+A side Sheet spans the full visible viewport height on desktop and mobile, including read-only details with short content. Keep its header and any footer visible. Give the body `min-height: 0` and let it own vertical scrolling. A read-only Sheet can omit the footer.
 
 The footer accounts for safe area, the on-screen keyboard, and the last error/field. The primary action matches the task: Save, Apply, Create. Cancel returns to the original context. Read-only details need only close; do not add an extra Done. Repeated submit while work is in progress is blocked consistently with the application; an error remains in the panel.
 
@@ -23,6 +23,8 @@ The footer accounts for safe area, the on-screen keyboard, and the last error/fi
 Modal and modeless have different behavior. By default, use the kit's modal overlay: accessible name, initial focus, focus trap, inert background, Escape, and focus return to the initiator. Modeless is allowed for a specified scenario with accessible movement between the panel and content; do not impose a focus trap on it.
 
 Close, Escape, and backdrop follow one dirty-state model: in a data editor with unsaved changes, offer save/discard/continue as product capabilities allow; filter forms follow D4. Do not close after an unsuccessful save. After an operation, return the user to the prior scope, query, row, and scroll position, or explain removal/disappearance of the item.
+
+If the initiating control changes or disappears, restore focus to a meaningful surviving control or the resulting item.
 
 Use one layer where possible. Nested confirmation for a dangerous operation is allowed through the kit's standard dialog with correct focus. Nested drawers need a separate scenario and are not the default.
 

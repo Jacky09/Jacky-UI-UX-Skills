@@ -1,0 +1,177 @@
+/* Load after the application's reset. Apply .saas-type to html, body, or a feature container. */
+
+.saas-type,
+:where(html.saas-type) body {
+  font-family: var(--saas-font-ui, system-ui), sans-serif;
+  font-weight: var(--saas-weight-regular, 400);
+  line-height: 1.5;
+}
+
+.saas-type:where(:not(html)),
+:where(html.saas-type) body {
+  font-size: 1rem;
+}
+
+:where(.saas-type) :is(h1, h2, h3, h4, h5, h6),
+:is(.saas-h1, .saas-h2, .saas-h3, .saas-h4, .saas-h5, .saas-h6):where(.saas-type, .saas-type *) {
+  font-family: var(--saas-font-heading, var(--saas-font-ui, system-ui)), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+:where(.saas-type) h1,
+.saas-h1:where(.saas-type, .saas-type *) {
+  font-size: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: var(--saas-weight-bold, 700);
+}
+
+:where(.saas-type) h2,
+.saas-h2:where(.saas-type, .saas-type *) {
+  font-size: clamp(1.5rem, 1.375rem + 0.625vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: var(--saas-weight-bold, 700);
+}
+
+:where(.saas-type) h3,
+.saas-h3:where(.saas-type, .saas-type *) {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+:where(.saas-type) h4,
+.saas-h4:where(.saas-type, .saas-type *) {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+:where(.saas-type) h5,
+.saas-h5:where(.saas-type, .saas-type *) {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+:where(.saas-type) h6,
+.saas-h6:where(.saas-type, .saas-type *) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+.saas-lead:where(.saas-type, .saas-type *) {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+}
+
+.saas-body:where(.saas-type, .saas-type *) {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+}
+
+.saas-small:where(.saas-type, .saas-type *) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+}
+
+.saas-caption:where(.saas-type, .saas-type *) {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+}
+
+:where(.saas-type) label,
+.saas-label:where(.saas-type, .saas-type *) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: var(--saas-weight-medium, 500);
+}
+
+:where(.saas-type) button,
+:where(.saas-type) input:where([type="button"], [type="submit"], [type="reset"]),
+.saas-control:where(.saas-type, .saas-type *) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: var(--saas-weight-medium, 500);
+  font-family: inherit;
+}
+
+:where(.saas-type) input:where(:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="image"], [type="hidden"])),
+:where(.saas-type) select,
+:where(.saas-type) textarea,
+.saas-input:where(.saas-type, .saas-type *) {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+  font-family: inherit;
+}
+
+:where(.saas-type) th,
+.saas-th:where(.saas-type, .saas-type *) {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+:where(.saas-type) td,
+.saas-td:where(.saas-type, .saas-type *) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+}
+
+:where(.saas-type) code,
+:where(.saas-type) kbd,
+:where(.saas-type) samp,
+.saas-code:where(.saas-type, .saas-type *) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-regular, 400);
+  font-family: var(--saas-font-mono, ui-monospace), monospace;
+}
+
+.saas-metric:where(.saas-type, .saas-type *) {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+.saas-count:where(.saas-type, .saas-type *) {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+.saas-number:where(.saas-type, .saas-type *),
+.saas-metric:where(.saas-type, .saas-type *),
+.saas-count:where(.saas-type, .saas-type *) {
+  font-variant-numeric: tabular-nums;
+}
+
+.saas-regular:where(.saas-type, .saas-type *) {
+  font-weight: var(--saas-weight-regular, 400);
+}
+
+.saas-medium:where(.saas-type, .saas-type *) {
+  font-weight: var(--saas-weight-medium, 500);
+}
+
+.saas-semibold:where(.saas-type, .saas-type *) {
+  font-weight: var(--saas-weight-semibold, 600);
+}
+
+:where(.saas-type) strong,
+:where(.saas-type) b,
+.saas-bold:where(.saas-type, .saas-type *) {
+  font-weight: var(--saas-weight-bold, 700);
+}
+
+:where(.saas-type) em,
+:where(.saas-type) i,
+.saas-italic:where(.saas-type, .saas-type *) {
+  font-style: italic;
+}

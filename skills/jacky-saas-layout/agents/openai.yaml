@@ -1,4 +1,4 @@
 interface:
   display_name: "SaaS and Application Layout"
-  short_description: "Responsive application layouts with any existing UI kit"
-  default_prompt: "Apply $jacky-saas-layout to this application screen: organize navigation, headers, tabs, actions, filters, content, and responsive behavior while preserving the existing UI kit and theme."
+  short_description: "Layout and component behavior for SaaS applications"
+  default_prompt: "Use $jacky-saas-layout to organize this screen and specify its component behavior with the application's existing UI kit."

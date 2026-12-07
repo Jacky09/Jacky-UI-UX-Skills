@@ -5,15 +5,14 @@
 ```text
 Page header: page title + description | actions outside the collection (when present)
 Page/section tabs (when different views exist)
-Section header: collection title + count (when useful)
+Section header: collection title + count (when partitioning tabs do not carry counts)
 Action bar, one row: [search / frequent filters / apply (for batch) / reset / all filters] | [refresh / export / primary collection action]
 Applied filters / summary (when a filter is active)
-Selection bar (when rows are selected)
 Table: column header → rows / state
-Footer: summary | pagination or load more
+Below table: optional pagination / page-size selector
 ```
 
-Collection actions and its filters form one action bar immediately above the results. Put the title and description above it; create and update actions for the collection belong in the action bar. Each control affects the nearest collection. Filters shared by several collections go above those collections with a clear scope.
+Place collection-specific search, filters, and actions at the top of the same table surface, with a shared inset for the toolbar and rows. Put the title and description above them. Filters shared across several collections sit above those collections. Use the same table composition for comparable registries.
 
 ## T2. Toolbar and active filters
 
@@ -51,6 +50,8 @@ Choose one mode in advance for one related condition set: opening a panel and ch
 
 Only applying a changed query starts the result set from the first page/cursor and resets selection consistently; editing a draft does neither. Explicit apply/reset or a scope change cancels a pending debounce. Cancel a stale request when the API allows it, and ignore its response when the query changes; do not present old data as the result of new conditions. Loading/error preserves values and the chosen application model. Do not add a search/filter that the available API cannot execute correctly.
 
+When tabs partition or filter entities of the same table, put each count in its tab rather than the collection heading. Request reliable counts for all tabs on entry, including inactive tabs, when existing APIs support them. Show loading and error honestly; use authoritative totals for the applicable scope, never page length. Show a neutral unknown/unavailable value for unsupported totals rather than zero or endless loading; do not change the backend solely for presentation.
+
 ## T3. Header and rows
 
 Use the chosen kit's Table/DataTable with semantic headers/cells and an accessible name. Column order is selection, object identity, primary attributes, status/values, actions. Include selection and actions only for real operations. A technical ID yields to a clear name; a date or another identifier may be the main column of a log.
@@ -59,8 +60,11 @@ Use the chosen kit's Table/DataTable with semantic headers/cells and an accessib
 - Size columns by their role and expected content under T3a below.
 - Start with a row around 48–56 px and horizontal cell padding around 16 px **only when the kit has no established density**. Use compact mode for a real dense-data task; preserve the kit's hit targets and accessibility.
 - Sorting works by keyboard and exposes the active direction semantically. Do not add decorative sort arrows without working sorting.
-- Opening a row has an explicit link/button in the main column. Row click may complement it; it does not intercept a checkbox or separate actions.
+- Give a record one keyboard entry point. Use a real link for a destination. When the row itself opens a detail Sheet, show visible focus, identify it as a dialog trigger, and support Enter and Space on the row. Nested controls retain their own actions. Align inline links with the column heading and adjacent plain text while preserving their focus and target area.
+- When a click on unused row space also opens the record, preserve text selection, native link gestures, and actions on related records. Keep row hover continuous across cells and distinct from selection. Underline the identity link on hover or focus without styling the whole row as link text.
 - Long content wraps or has a limited preview with access to the full value through a link/detail. A Tooltip is not the only way to read a critical value on touch.
+
+Keep a concise summary in the row. When details would enlarge it, open them in a [side Sheet](drawers.md#d2-scroll-and-actions). Keep actions on a specific value beside that value, outside the record action menu. For a protected code, preserve the product's masking and access rules. Keep reveal, copy, and hide controls inline. Announce a successful copy without adding a row or moving the value.
 
 ### T3a. Column sizing
 
@@ -80,23 +84,25 @@ Long text fields wrap; for uninterrupted tokens, use the kit's `overflow-wrap: a
 
 ## T4. Selection and actions
 
-**Row-action geometry:** reserve one final column at the table's right edge. Align its header, every cell, and the full control group to the right in every row. Give it compact content-based width under T3a when the kit supports it, and reserve space for the widest available action set. In a native table, the cell remains `table-cell`; apply flex/justify-end to its inner group, not the cell itself. The identity link and selection retain their T3 roles; record operations are collected in this column.
+**Row-action column.** Group record actions in the last column and align the group to the right in every row. The visible column heading is optional. When shown, use the localized label “Actions” and align it to the same edge. When hidden, keep the column header accessible to screen readers. Size the column for the widest action group under T3a. In a native table, keep the cell as `table-cell` and right-align its inner group. The identity link and selection retain their T3 roles.
 
-Selected rows have a visible count and selection actions near the table. Clearly distinguish selected on this page from all results; the latter is allowed only with backend support. The header checkbox reflects its partial state. After a query/page change, selection follows the project's accepted model.
+**Bulk-action bar.** While rows remain selected in the active collection, keep the bar visible in the viewport throughout page and table scrolling. Default to an overlay anchored at the bottom of the viewport. Keep the selection count, available bulk actions, and a way to clear selection reachable by keyboard and touch. Clearly distinguish selection on this page from selection across all results. Offer selection across all results only with backend support. The header checkbox reflects its partial state. After a query or page change, selection follows the project's accepted model.
 
-**Layout rule for row actions:** use the final compact column, the kit-native smallest accessible size, and a ghost-equivalent style without a persistent border/fill. In this context, the row-action rule takes precedence over L6's general outlined default.
+Preserve row geometry and position the bar clear of safe areas and fixed mobile navigation. For an overlay, reserve space at the end of the relevant scroll container for the bar's current height and bottom offset. The last row, pagination, and focused controls must be reachable and visible above the overlay. Showing the bar or updating its count preserves focus. If a focused bulk action disappears, restore focus to a meaningful control in the collection. Verify scrolling and focus at the top and bottom of a long table, including on narrow screens with wrapped actions.
 
-- **One or two actions:** compact icon-only controls directly in the row. Large full-text buttons are not the default. When an icon cannot express the operation unambiguously, a short ghost/link text button at the same small kit-native size is allowed.
-- **Three or more:** place every row action in one standard kit dropdown menu, with a compact ghost-equivalent icon-button trigger using vertical dots from the icon set. Do not leave two buttons plus overflow by default. This threshold is the skill's layout convention, not a universal UI-kit standard.
-- **No operations:** do not add a placeholder trigger. Count real record operations considering permissions and state; selection checkbox, identity link, and global export/create do not count. Comparable rows retain the action area's space and size.
+**Row-action buttons.** Use icon-only buttons from the kit in its smallest accessible size and ghost style. Choose icons from the project's icon pack. Count the record operations available to the user on that row. The selection checkbox, identity link and collection toolbar have separate roles.
 
-Choose the smallest **accessible** size from the component kit for the device and input method; do not shrink a button through local padding/height/icon overrides or reduce a hit target for density. Icon-only controls have a specific accessible name and a Tooltip on hover and keyboard focus; the menu trigger names the record, for example, Actions for Record A. Operations are available on touch without hover. The menu has readable operation labels, opens by keyboard, closes with Escape, and returns focus to its trigger. Check that the menu is not clipped by the table or viewport; use the kit's native positioning. Clicking a control/menu does not start row navigation.
+- **One to three operations.** Show each as a separate icon button in the row.
+- **Four or more operations.** Keep the primary and one supporting operation visible, followed by a `dots-vertical` button (the vertical ellipsis from the project's icon pack). Put the remaining operations in its dropdown. Each menu item pairs an icon with a readable action label.
+- **No operations.** Leave the action cell empty and preserve column alignment.
 
-Do not mix row actions with collection or selection actions. A dangerous operation retains the kit's destructive treatment and accepted confirmation/cancellation; ghost-equivalent describes control weight and does not remove dangerous-operation semantics. A bulk/dangerous action names its object and scope. A selection bar may replace the usual toolbar when the query and a way to clear selection remain clear.
+Give every icon button an accessible name and preserve the kit's hit target. Show tooltips for direct actions on hover and keyboard focus. Name the menu trigger for its record, for example “More actions for Record A”. Open the menu on pointer hover and keep it open as the pointer moves into the list. Also support click, tap, Enter and Space. Escape closes the menu and returns focus to the trigger. Use the kit's menu positioning to keep all items reachable. Activating a button or menu item runs only its own action.
+
+Delete and other dangerous actions may use the kit's subdued red destructive foreground on the row icon or menu item. Keep it legible in both themes and name the operation explicitly in its accessible name or menu label. Preserve the product's confirmation and cancellation behavior. A bulk or dangerous action identifies its object and scope. A selection bar may replace the usual toolbar only if that toolbar stays visible throughout scrolling and the query and clear-selection control remain available.
 
 ## T5. Pagination and states
 
-The footer follows results immediately, inside the same width area. Put an accessible summary on the left and navigation on the right; they wrap on mobile. A cursor API uses load more/next when there is no full total. Do not draw page numbers or “of N” without data. Load more preserves already loaded rows and the reading position.
+Below any table, place only optional pagination and page-size selection; put explanations, tips, informational blocks, and summaries in their relevant context instead. Keep navigation within the same width area and usable on mobile. A cursor API uses load more/next when there is no full total. Do not draw page numbers or “of N” without data. Load more preserves already loaded rows and the reading position.
 
 States occupy the data area. With an active query, an empty result means no matches; without filters, say there are no available records. An empty database is valid only with reliable knowledge of the whole collection, not due to scope, permissions, or partial loading.
 
@@ -109,7 +115,13 @@ States occupy the data area. With an active query, an empty result means no matc
 | Error | Clear message + retry; filters and entered values are preserved |
 | No access | An availability explanation without placeholder create/action |
 
+For a confirmed empty collection, center a decorative illustration, a short title, and one permitted action inside the collection surface. A collection with its own tab can use this full treatment even inside a record. While the empty state owns the create action, omit its duplicate in the heading or toolbar. Once the first record appears, return the action to its usual location. If that change removes the initiating button, restore focus to its equivalent in the same collection.
+
+Use a compact state for a small summary or a search with no matches. Keep the query visible and offer a reset. Offer only actions that make sense in an archive or read-only scope.
+
 When old rows remain during refresh/error, identify their freshness. Do not present them as a new successful result.
+
+In an activity log, identify the time zone beside each date group. Keep the scope of filters and exports consistent when switching between events and grouped activity. Show an operation's recorded outcome separately from the quality of the observations supporting it.
 
 ## T6. Narrow screens
 
