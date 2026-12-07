@@ -51,6 +51,25 @@ Use the kit's heading, interface, and technical text roles. When the application
 - **NumberField and Slider.** Expose minimum, maximum, step and units; disable unavailable increments at boundaries and explain invalid values. A slider's thumb needs an adequate target, keyboard access and a readable current value. Offer direct entry when pointer selection cannot provide useful precision. Range sliders need distinguishable bounds and thumb names.
 - **TagsInput.** Use for genuinely multiple entered values; define delimiters, duplicates and validation. Tags wrap while leaving room for input. Make removal separately named and keyboard accessible; preserve other values when one fails validation, and do not leave removal active while disabled.
 
+## Choosing selection controls
+
+Start with the number of choices the user **may select**. Then count the options **offered** in the current scope and consider whether the user needs to compare them or find a known item. The ranges below are starting points for the skill. Respect the project's established interaction and check the actual labels, available space, and search behavior. [Selection sources](sources.md#selection-controls)
+
+| Task | Starting control | Adjust for the options |
+| --- | --- | --- |
+| Set one independent on/off value | Checkbox for a value submitted with a form. Switch for an immediately applied setting. | For two named, mutually exclusive answers, use an exclusive choice such as a radio group. |
+| Choose one answer from 2–5 options | Visible radio group. | Stack the options when labels wrap, descriptions affect the decision, or the area is narrow. |
+| Choose one answer from 6–15 options | Select when space is limited and each option is easy to recognize from its label. | Keep an exposed radio group or use a dedicated picker when users need to compare longer labels, conditions, or descriptions. |
+| Find one answer among 16 or more options | Searchable combobox or picker. | Offer search earlier when users know a name or ID. For unfamiliar options, support browsing or meaningful categories as well as search. |
+| Change a mode within the same view | Segmented group for 2–5 short options that fit in a single row. | Preserve readable full labels and adequate targets. If the segments do not fit, use vertically stacked choices or a select, depending on whether the options need to be compared. |
+| Select several independent values | Start with visible checkboxes for 2–5 options. | With longer sets, keep the list visible while it remains easy to scan. From about 6 options, consider grouping or a compact multi-select when the layout is constrained. Above about 15, start with a grouped list or searchable multi-select. |
+
+For multi-select, specify any minimum or maximum alongside the group label. Keep selected options available for review and removal after results are filtered or the picker is closed. Use a labeled summary or removable items as space permits. Show a group-level error when the count is invalid. Offer Select all when users need to choose the whole scope and the product supports it. Name that scope and show partial selection when only some of its options are selected.
+
+Evaluate rendered label width with real translations, the UI kit's typography, the narrowest supported layout, and zoom. For horizontal controls, measure the longest labels with padding, icons, and selection indicators. If labels need multiple lines or explanatory text, start with a vertical group or a picker whose rows can wrap and show descriptions. Keep the distinguishing part of long or similar names readable in the open list and in the selected value. See [record pickers](layout.md#l2b-record-pickers).
+
+Keep the selection and commit models explicit. A group of command buttons runs actions. A selection group retains the chosen state. Apply the project's [filter model](tables.md#t2-toolbar-and-active-filters) when the selected values change results. Verify keyboard and touch access, focus and selected states, and that long labels can be read before and after selection.
+
 ## Calendar and pickers
 
 - **Calendar/Day, Calendar, RangeCalendar.** Distinguish today, selected, outside-month and disabled; focus can coexist with selection. Range start, middle and end must be identifiable without color alone. An empty range has no selected interval, and invalid input should not erase editable boundaries. Use a seven-column day grid with a natural number of weeks. Preserve the kit's day and month navigation, announce the displayed month and selection, and return focus to the trigger when a popup closes.

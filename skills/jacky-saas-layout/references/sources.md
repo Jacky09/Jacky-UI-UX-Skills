@@ -25,3 +25,16 @@ Public examples informed information hierarchy and region placement. These links
 | [Understanding WCAG 2.2 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) and [Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) | Programmatic announcements and untimed alternatives |
 
 Numeric defaults, applied-filter summaries, tab layout, filter-mode decisions, L6 button choices, the [T4 row-action menu rule](tables.md#t4-selection-and-actions), and acceptance criteria are this skill's own recommendations. A source link does not establish backend support or verification of every responsive, interactive, or accessibility state. The package does not reproduce library assets or implementations.
+
+## Selection controls
+
+| Source | Relevant context |
+|---|---|
+| [VA.gov Design System select](https://design.va.gov/components/form/select#choosing-the-right-component-for-the-task) | Single-choice starting ranges, exceptions for long labels or descriptions, and grouping checkbox lists with more than 15 options. |
+| [U.S. Web Design System select](https://designsystem.digital.gov/components/select/) and [combo box](https://designsystem.digital.gov/components/combo-box/) | Select for roughly 7–15 options in limited space, search for longer lists, and implementation checks for assistive technology. |
+| [GOV.UK Design System radios](https://design-system.service.gov.uk/components/radios/#inline-radios) | Inline radios for two short options and vertical stacking on small screens. |
+| [Carbon form patterns](https://www.carbondesignsystem.com/building-blocks/core/patterns/forms) and [dropdown guidance](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines) | Vertical groups, considering a select-list variant above five options, and filtering long multi-select lists. |
+| [Visa Product Design System multiselect](https://design.visa.com/components/multiselect/usage/) | Visible checkboxes for a short list and a searchable multi-select when space or scrolling makes it harder to scan. |
+| [Fluent 2 segmented control](https://fluent2.microsoft.design/components/ios/core/segmentedcontrol/usage) | Compact labels, a single horizontal row, and an iPhone-specific starting limit of five segments. |
+
+The [selection ranges](controls.md#choosing-selection-controls) combine these sources into defaults for this skill. Evaluate label fit, comparison, and available search with the project's components.

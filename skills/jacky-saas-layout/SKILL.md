@@ -20,7 +20,7 @@ Use the application's existing components to support the task from first load th
 |---|---|
 | Page shell, heading, form alignment, record picker, action hierarchy | [Layout](references/layout.md) |
 | Ready-to-use type scale, H1 through H6, body text, forms, tables and numbers | [Fallback typography](references/typography.md) |
-| Control family, copy or navigate, selection, calendars, menus, tab behavior | [Controls](references/controls.md) |
+| Control family, copy or navigate, selection by option count and label length, calendars, menus, tab behavior | [Controls](references/controls.md) · [Choosing selection controls](references/controls.md#choosing-selection-controls) |
 | Filter and export scope, rows, bulk actions, pagination, empty collections | [Tables and lists](references/tables.md) |
 | Modal or modeless panel, scroll owner, unsaved edits, focus return | [Drawers and sheets](references/drawers.md) |
 | Dashboard, settings, entity view, guided setup or import | [Pages](references/pages.md) |
@@ -51,6 +51,7 @@ Use the application's existing components to support the task from first load th
 - [ ] At 1440, 1024, 768, and 390 CSS px, headers, toolbars, and drawers remain usable; verify reflow at 320 px and 200% zoom. These are check sizes, not mandatory breakpoints. Horizontal scrolling is limited to genuinely two-dimensional data.
 - [ ] T3a/T4 column sizing places row actions together at the right edge; compact fields fit their content, while potentially long fields receive enough flexible space and access to the full text.
 - [ ] In [record pickers](references/layout.md#l2b-record-pickers), an operator can distinguish unlabeled records and duplicate names in both the menu and the selected field, including at a narrow width.
+- [ ] [Selection controls](references/controls.md#choosing-selection-controls) fit the number of offered and permitted choices. Check the longest real labels in the open and selected states at narrow widths.
 - [ ] Keyboard: logical Tab order, accessible names, visible focus. Modal drawers retain and restore focus; modeless panels allow movement between the panel and page. Closing and dirty-state behavior match the chosen model.
 - [ ] Tabs that partition one table show scoped counts for all tabs on entry when available. Only pagination and page-size controls belong below the table.
 - [ ] Initial loading, errors, empty collections, and filtered results have distinct states. After creating the first record, keyboard focus stays in the collection.
